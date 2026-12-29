@@ -40,7 +40,11 @@ button:disabled { opacity: .4; cursor: default; }
 .foot button { font-size: 1.4rem; }
 .slide { flex: 0 1 460px; min-width: 0; text-align: center; font-size: .95rem; }
 .slide span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.slide input { width: 100%; height: 24px; margin: 0; accent-color: #1d5f86; cursor: pointer; }
+.slide input { width: 100%; height: 24px; margin: 0; background: transparent; cursor: pointer; appearance: none; -webkit-appearance: none; }
+.slide input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: rgba(18, 48, 63, .3); }
+.slide input::-moz-range-track { height: 6px; border-radius: 3px; background: rgba(18, 48, 63, .3); }
+.slide input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: #1d5f86; border: 2px solid #fff; }
+.slide input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #1d5f86; border: 2px solid #fff; }
 
 #reader { width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 0; border: 0; background: #17323f; }
 #readerPages { height: 100%; overflow: auto; padding: 64px 8px 24px; text-align: center; }

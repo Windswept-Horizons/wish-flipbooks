@@ -1,4 +1,4 @@
-/* WiSH Flipbooks v1.0.0 | WiSH Development | "Ad Astra Per Aspera!"
+/* WiSH Flipbooks v1.0.1 | WiSH Development | "Ad Astra Per Aspera!"
    Page turning by StPageFlip (MIT, see lib/page-flip-LICENSE.txt).
    Each book lives in books/<name>/book.json. Open one with ?book=<name>. */
 (async function () {
@@ -108,35 +108,20 @@
     history.replaceState(null, '', '#page=' + (p + 1));
   }
 
-  // ---- Page-turn sound, made in the browser so there is no audio file ----
-  let audio = null;
-  let soundOn = true;
-  try { soundOn = localStorage.getItem('wish-flip-sound') !== 'off'; } catch (e) { /* storage blocked */ }
+  // ---- Page-turn sound ----
+  // Optional. Add "sound": "page-turn.mp3" to book.json and the button appears.
+  const clip = data.sound ? new Audio(base + data.sound) : null;
+  let soundOn = !!clip;
+  try { soundOn = soundOn && localStorage.getItem('wish-flip-sound') !== 'off'; } catch (e) { /* storage blocked */ }
   function showSound() {
+    $('sound').hidden = !clip;
     $('sound').textContent = soundOn ? 'Sound on' : 'Sound off';
     $('sound').setAttribute('aria-pressed', soundOn);
   }
-  function rustle() {
-    if (!soundOn || !(navigator.userActivation ? navigator.userActivation.hasBeenActive : true)) return;
-    audio = audio || new AudioContext();
-    audio.resume();
-    const time = 0.38;
-    const buffer = audio.createBuffer(1, audio.sampleRate * time, audio.sampleRate);
-    const wave = buffer.getChannelData(0);
-    for (let i = 0; i < wave.length; i++) {
-      const t = i / wave.length;
-      wave[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * t) * (1 - t) * (0.6 + 0.4 * Math.sin(t * 60));
-    }
-    const source = audio.createBufferSource();
-    const filter = audio.createBiquadFilter();
-    const gain = audio.createGain();
-    source.buffer = buffer;
-    filter.type = 'bandpass';
-    filter.frequency.setValueAtTime(1400, audio.currentTime);
-    filter.frequency.linearRampToValueAtTime(3800, audio.currentTime + time);
-    gain.gain.value = 0.35;
-    source.connect(filter).connect(gain).connect(audio.destination);
-    source.start();
+  function playTurn() {
+    if (!soundOn) return;
+    clip.currentTime = 0;
+    clip.play().catch(() => {}); // browsers refuse sound until the first click
   }
 
   // ---- Turning ----
@@ -147,7 +132,7 @@
   }
   flip.on('flip', refresh);
   flip.on('changeState', (e) => {
-    if (e.data === 'flipping') { rustle(); centre(-1); }
+    if (e.data === 'flipping') { playTurn(); centre(-1); }
     if (e.data === 'read') refresh();
   });
   flip.on('init', () => { refresh(); $('status').hidden = true; book.classList.add('ready'); });
@@ -170,7 +155,7 @@
     soundOn = !soundOn;
     try { localStorage.setItem('wish-flip-sound', soundOn ? 'on' : 'off'); } catch (e) { /* storage blocked */ }
     showSound();
-    rustle();
+    playTurn();
   };
   $('read').onclick = () => {
     $('readerPages').replaceChildren(...visible().map((n) => {

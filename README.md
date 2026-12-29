@@ -20,6 +20,10 @@ Edit the list in `books/newcomer/book.json`. The order in the list is the order 
 
 Copy `books/newcomer` to a new folder, such as `books/maze`, change its pages and `book.json`, then open the site with `?book=maze` on the end.
 
+## Page-turn sound
+
+Off by default. Put an MP3 in the book's folder and add `"sound": "page-turn.mp3"` to its `book.json`. A sound button then appears.
+
 ## Link to one page
 
 Add `#page=5` to the address to open the book at page 5.
@@ -34,4 +38,4 @@ Add `#page=5` to the address to open the book at page 5.
 | `lib/` | StPageFlip 2.0.7 by Nodlik, MIT license |
 | `assets/` | WiSH logo and mountain backdrop |
 | `books/` | One folder per book |
-| `VERSION_1.0.0.txt` | Shows the version at a glance |
+| `VERSION_1.0.1.txt` | Shows the version at a glance |
