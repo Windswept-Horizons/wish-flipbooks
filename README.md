@@ -22,7 +22,7 @@ Copy `books/newcomer` to a new folder, such as `books/maze`, change its pages an
 
 ## Page-turn sound
 
-Off by default. Put an MP3 in the book's folder and add `"sound": "page-turn.mp3"` to its `book.json`. A sound button then appears.
+The `"sound"` line in a book's `book.json` names an MP3 in that book's folder. Remove the line and both the sound and its button disappear.
 
 ## Link to one page
 
@@ -38,4 +38,4 @@ Add `#page=5` to the address to open the book at page 5.
 | `lib/` | StPageFlip 2.0.7 by Nodlik, MIT license |
 | `assets/` | WiSH logo and mountain backdrop |
 | `books/` | One folder per book |
-| `VERSION_1.0.1.txt` | Shows the version at a glance |
+| `VERSION_1.0.2.txt` | Shows the version at a glance |

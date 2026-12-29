@@ -1,4 +1,4 @@
-/* WiSH Flipbooks v1.0.1 | WiSH Development | "Ad Astra Per Aspera!"
+/* WiSH Flipbooks v1.0.2 | WiSH Development | "Ad Astra Per Aspera!"
    Page turning by StPageFlip (MIT, see lib/page-flip-LICENSE.txt).
    Each book lives in books/<name>/book.json. Open one with ?book=<name>. */
 (async function () {
@@ -109,7 +109,7 @@
   }
 
   // ---- Page-turn sound ----
-  // Optional. Add "sound": "page-turn.mp3" to book.json and the button appears.
+  // Optional. Add "sound": "page-flip.mp3" to book.json and the button appears.
   const clip = data.sound ? new Audio(base + data.sound) : null;
   let soundOn = !!clip;
   try { soundOn = soundOn && localStorage.getItem('wish-flip-sound') !== 'off'; } catch (e) { /* storage blocked */ }
