@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- WiSH Development | "Ad Astra Per Aspera!" | WiSH Flipbooks v1.0.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WiSH Newcomer's Guide</title>
+  <meta name="description" content="Helpful information for new arrivals to Windswept Horizons.">
+  <meta property="og:title" content="WiSH Newcomer's Guide">
+  <meta property="og:description" content="Helpful information for new arrivals to Windswept Horizons.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/flipbook.css?v=1.0.0">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="https://www.wish-rp.com" title="Back to wish-rp.com">
+      <img src="assets/wish-logo.png" alt="Windswept Horizons home" width="56" height="56">
+      <span><strong id="title">WiSH Flipbook</strong><small id="description"></small></span>
+    </a>
+    <nav class="tools" aria-label="Book tools">
+      <button id="read" type="button" title="Read this page larger">Zoom</button>
+      <button id="sound" type="button" aria-pressed="true" title="Page-turn sound">Sound on</button>
+      <a id="pdf" download title="Download the PDF">PDF</a>
+      <button id="full" type="button" title="Full screen">Full screen</button>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <p id="status" role="status">Opening the book…</p>
+    <div id="mover"><div id="book"></div></div>
+  </main>
+
+  <footer class="bar foot">
+    <button id="prev" type="button" aria-label="Previous page">&#8592;</button>
+    <label class="slide">
+      <span id="where" aria-live="polite"></span>
+      <input id="slider" type="range" min="0" value="0" aria-label="Go to page">
+    </label>
+    <button id="next" type="button" aria-label="Next page">&#8594;</button>
+  </footer>
+
+  <dialog id="reader" aria-label="Larger page view">
+    <button id="close" type="button">Close</button>
+    <div id="readerPages" tabindex="0"></div>
+  </dialog>
+
+  <noscript>This book needs JavaScript. You can <a href="books/newcomer/WiSH-Newcomers-Guide.pdf">read the PDF</a> instead.</noscript>
+  <script src="lib/page-flip.browser.js"></script>
+  <script src="js/flipbook.js?v=1.0.0"></script>
+</body>
+</html>

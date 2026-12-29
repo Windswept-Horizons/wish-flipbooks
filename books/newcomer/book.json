@@ -1,0 +1,28 @@
+{
+  "title": "WiSH Newcomer's Guide",
+  "description": "Helpful information for new arrivals!",
+  "pdf": "WiSH-Newcomers-Guide.pdf",
+  "pageWidth": 1700,
+  "pageHeight": 2200,
+  "pages": [
+    { "image": "pages/01.webp", "title": "Front Cover" },
+    { "image": "pages/02.webp", "title": "Welcome & Keybinds", "links": [
+      { "label": "Keybinds and commands", "url": "https://www.wish-rp.com/game-mechanics/keybinds-commands", "x": 11, "y": 67.8, "w": 71, "h": 3.4 },
+      { "label": "Newcomer's Guide", "url": "https://www.wish-rp.com/get-started/newcomers-guide", "x": 11, "y": 76.2, "w": 59, "h": 3.4 }
+    ] },
+    { "image": "pages/03.webp", "title": "The Golden Rule" },
+    { "image": "pages/04.webp", "title": "Starter Kit & Your Satchel" },
+    { "image": "pages/05.webp", "title": "WiSH by the Numbers" },
+    { "image": "pages/06.webp", "title": "Player-Owned Markets" },
+    { "image": "pages/07.webp", "title": "Player-Owned Markets: Etiquette", "links": [
+      { "label": "Player Market Identification", "url": "https://www.wish-rp.com/jobs-game-economy/player-market-information/player-market-identification", "x": 20, "y": 59.6, "w": 62, "h": 8 }
+    ] },
+    { "image": "pages/08.webp", "title": "Business Directory, Part 1" },
+    { "image": "pages/09.webp", "title": "Business Directory, Part 2" },
+    { "image": "pages/10.webp", "title": "Money-Making Guide", "links": [
+      { "label": "WiSH website", "url": "https://www.wish-rp.com", "x": 64, "y": 90, "w": 25, "h": 3.6 }
+    ] },
+    { "image": "pages/11.webp", "title": "The Lore" },
+    { "image": "pages/12.webp", "title": "Back Cover" }
+  ]
+}
